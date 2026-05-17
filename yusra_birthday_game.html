@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>For Yusra 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;}
+canvas{display:block;position:absolute;top:0;left:0;}
+#ui{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;}
+#title-screen{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;background:radial-gradient(ellipse at center,#0a0015 0%,#000 100%);}
+.title-main{font-family:'Cinzel',serif;font-size:clamp(28px,6vw,72px);color:#fff;text-align:center;letter-spacing:0.15em;text-shadow:0 0 40px #ff6b9d,0 0 80px #c850c0;animation:titlePulse 3s ease-in-out infinite;}
+.title-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,3vw,36px);color:#ffcce0;margin-top:20px;text-align:center;text-shadow:0 0 20px #ff6b9d;opacity:0.9;}
+.start-btn{margin-top:60px;font-family:'Cinzel',serif;font-size:clamp(14px,2vw,20px);color:#fff;background:transparent;border:1px solid rgba(255,150,200,0.5);padding:16px 50px;cursor:pointer;pointer-events:all;letter-spacing:0.2em;transition:all 0.4s;text-transform:uppercase;position:relative;overflow:hidden;}
+.start-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,107,157,0.3),transparent);transition:left 0.5s;}
+.start-btn:hover::before{left:100%;}
+.start-btn:hover{border-color:#ff6b9d;box-shadow:0 0 30px rgba(255,107,157,0.4);}
+.hearts-bg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;}
+.floating-heart{position:absolute;bottom:-50px;font-size:20px;animation:floatHeart linear infinite;opacity:0;}
+#hud{position:absolute;top:20px;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 30px;}
+.hearts-display{font-size:28px;letter-spacing:4px;text-shadow:0 0 10px #ff6b9d;}
+.score-display{font-family:'Cormorant Garamond',serif;font-size:20px;color:#ffd4e8;text-shadow:0 0 10px #ff6b9d;}
+#message-overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.5s;pointer-events:none;}
+.message-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3.5vw,48px);color:#fff;text-align:center;padding:20px 40px;text-shadow:0 0 30px #ff6b9d,0 0 60px #c850c0;max-width:80%;line-height:1.5;}
+#mobile-controls{position:absolute;bottom:30px;left:0;width:100%;display:flex;justify-content:space-between;padding:0 30px;z-index:15;opacity:0;transition:opacity 0.5s;}
+.ctrl-btn{width:80px;height:80px;border-radius:50%;background:rgba(255,107,157,0.2);border:1px solid rgba(255,107,157,0.5);color:#fff;font-size:28px;cursor:pointer;pointer-events:all;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation;}
+.ctrl-btn:active{background:rgba(255,107,157,0.4);}
+.jump-btn{width:100px;height:100px;}
+#ending-screen{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 2s;z-index:25;background:radial-gradient(ellipse at center,#150030 0%,#000 100%);}
+.ending-title{font-family:'Cinzel',serif;font-size:clamp(32px,7vw,90px);color:#fff;text-align:center;text-shadow:0 0 50px #ff6b9d,0 0 100px #c850c0;margin-bottom:30px;}
+.ending-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3vw,40px);color:#ffcce0;text-align:center;text-shadow:0 0 20px #ff6b9d;letter-spacing:0.1em;}
+.ending-names{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,2.5vw,32px);color:#ff6b9d;text-align:center;margin-top:40px;font-style:italic;text-shadow:0 0 20px #ff6b9d;}
+@keyframes titlePulse{0%,100%{text-shadow:0 0 40px #ff6b9d,0 0 80px #c850c0;}50%{text-shadow:0 0 60px #ff6b9d,0 0 120px #c850c0,0 0 200px #7b2ff7;}}
+@keyframes floatHeart{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:0.8;}90%{opacity:0.4;}100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeInUp 1.5s ease forwards;}
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+
+<div id="title-screen">
+  <div class="hearts-bg" id="hearts-bg"></div>
+  <div class="title-main">For My Babygirl</div>
+  <div class="title-sub">Happy 24th Birthday, Yusra 💫</div>
+  <div class="title-sub" style="font-size:clamp(13px,2vw,22px);margin-top:10px;opacity:0.7;">"Your man is coming for you."</div>
+  <button class="start-btn" id="start-btn">Begin Our Story</button>
+  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,200,224,0.5);margin-top:30px;font-size:clamp(12px,1.5vw,16px);">— With all my love, Obada</div>
+</div>
+
+<div id="ui">
+  <div id="hud" style="display:none;">
+    <div class="hearts-display" id="hearts-display">💖💖💖</div>
+    <div class="score-display" id="score-display">Hearts: 0</div>
+  </div>
+  <div id="message-overlay">
+    <div class="message-text" id="message-text"></div>
+  </div>
+</div>
+
+<div id="mobile-controls">
+  <div style="display:flex;gap:15px;">
+    <div class="ctrl-btn" id="left-btn">←</div>
+    <div class="ctrl-btn" id="right-btn">→</div>
+  </div>
+  <div class="ctrl-btn jump-btn" id="jump-btn">↑</div>
+</div>
+
+<div id="ending-screen">
+  <div class="ending-title" id="ending-title" style="opacity:0;">Happy Birthday Yusra 💖</div>
+  <div class="ending-sub" id="ending-sub" style="opacity:0;">Forever Yours, Obada</div>
+  <div id="final-messages" style="opacity:0;display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:50px;width:90%;max-width:700px;">
+    <div class="final-line" id="fl1" style="opacity:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.8vw,34px);color:#fff;text-align:center;text-shadow:0 0 30px #ff6b9d,0 0 60px #c850c0;line-height:1.6;">
+      "Happy 24th Birthday To My Beautiful Girl<br>Whose Eyes Make Me Fall In Love Every Day 💫"
+    </div>
+    <div class="final-line" id="fl2" style="opacity:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.6vw,32px);color:#ffcce0;text-align:center;text-shadow:0 0 20px #ff6b9d;line-height:1.5;">
+      "You will always be my babygirl." 💖
+    </div>
+    <div class="final-line" id="fl3" style="opacity:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.6vw,32px);color:#ffcce0;text-align:center;text-shadow:0 0 20px #ff6b9d;line-height:1.5;">
+      "I love you till the end of time." 🌌
+    </div>
+    <div class="final-line" id="fl4" style="opacity:0;font-family:'Cinzel',serif;font-size:clamp(14px,2.2vw,26px);color:#ff6b9d;text-align:center;letter-spacing:0.15em;text-shadow:0 0 25px #ff6b9d,0 0 50px #c850c0;margin-top:10px;">
+      — Your Ironman, Obada 🤍
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById('game-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,dpr;
+function resize(){
+  dpr=window.devicePixelRatio||1;
+  W=canvas.width=window.innerWidth*dpr;
+  H=canvas.height=window.innerHeight*dpr;
+  canvas.style.width=window.innerWidth+'px';
+  canvas.style.height=window.innerHeight+'px';
+  ctx.scale(dpr,dpr);
+}
+resize();
+window.addEventListener('resize',()=>{resize();if(gameState==='playing')buildLevel();});
+
+const vw=()=>window.innerWidth;
+const vh=()=>window.innerHeight;
+
+// ========== PARTICLES ==========
+class Particle{
+  constructor(x,y,opts={}){
+    this.x=x;this.y=y;
+    this.vx=(Math.random()-0.5)*(opts.spread||4);
+    this.vy=-(Math.random()*3+1)*(opts.upward||1);
+    this.life=1;this.decay=opts.decay||(0.005+Math.random()*0.01);
+    this.size=opts.size||(2+Math.random()*4);
+    this.color=opts.color||'#ff6b9d';
+    this.type=opts.type||'circle';
+    this.gravity=opts.gravity||0.05;
+    this.rotation=Math.random()*Math.PI*2;
+    this.rotSpeed=(Math.random()-0.5)*0.1;
+    this.glow=opts.glow||false;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    this.vy+=this.gravity;this.life-=this.decay;
+    this.rotation+=this.rotSpeed;
+    return this.life>0;
+  }
+  draw(){
+    ctx.save();ctx.globalAlpha=this.life;
+    if(this.glow){ctx.shadowBlur=this.size*3;ctx.shadowColor=this.color;}
+    ctx.fillStyle=this.color;
+    if(this.type==='heart'){
+      ctx.translate(this.x,this.y);ctx.rotate(this.rotation);ctx.scale(this.size/10,this.size/10);
+      ctx.beginPath();
+      ctx.moveTo(0,-3);ctx.bezierCurveTo(5,-8,10,-3,0,5);ctx.bezierCurveTo(-10,-3,-5,-8,0,-3);
+      ctx.fill();
+    }else if(this.type==='star'){
+      drawStar(this.x,this.y,5,this.size,this.size/2);ctx.fill();
+    }else{
+      ctx.beginPath();ctx.arc(this.x,this.y,this.size/2,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+let particles=[];
+function spawnParticles(x,y,n,opts){for(let i=0;i<n;i++)particles.push(new Particle(x,y,opts));}
+
+function drawStar(x,y,pts,outerR,innerR){
+  ctx.beginPath();
+  for(let i=0;i<pts*2;i++){
+    const r=i%2===0?outerR:innerR;
+    const a=i*Math.PI/pts-Math.PI/2;
+    i===0?ctx.moveTo(x+r*Math.cos(a),y+r*Math.sin(a)):ctx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));
+  }ctx.closePath();
+}
+
+// ========== BACKGROUND LAYERS ==========
+let stars=[];
+let nebulaClouds=[];
+let bgParticles=[];
+
+function initBackground(){
+  stars=[];
+  for(let i=0;i<200;i++){
+    stars.push({x:Math.random()*vw(),y:Math.random()*vh(),r:Math.random()*2+0.5,twinkle:Math.random()*Math.PI*2,speed:Math.random()*0.02+0.01,color:`hsl(${280+Math.random()*80},80%,${80+Math.random()*20}%)`});
+  }
+  nebulaClouds=[];
+  for(let i=0;i<8;i++){
+    nebulaClouds.push({x:Math.random()*vw(),y:Math.random()*vh()*0.6,r:100+Math.random()*200,opacity:0.03+Math.random()*0.07,hue:Math.random()<0.5?280:320});
+  }
+}
+initBackground();
+
+function drawBackground(scroll){
+  const W2=vw(),H2=vh();
+  // Deep space
+  let grd=ctx.createLinearGradient(0,0,0,H2);
+  grd.addColorStop(0,'#030010');
+  grd.addColorStop(0.4,'#0a0020');
+  grd.addColorStop(1,'#15003a');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,W2,H2);
+  // Nebula
+  nebulaClouds.forEach(c=>{
+    let rg=ctx.createRadialGradient(c.x-scroll*0.05,c.y,0,c.x-scroll*0.05,c.y,c.r);
+    rg.addColorStop(0,`hsla(${c.hue},70%,50%,${c.opacity})`);
+    rg.addColorStop(1,'transparent');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W2,H2);
+  });
+  // Stars with parallax
+  stars.forEach(s=>{
+    s.twinkle+=s.speed;
+    const a=0.5+0.5*Math.sin(s.twinkle);
+    const sx=(s.x-scroll*0.1)%W2;
+    ctx.save();ctx.globalAlpha=a;ctx.shadowBlur=4;ctx.shadowColor=s.color;
+    ctx.fillStyle=s.color;ctx.beginPath();ctx.arc((sx+W2)%W2,s.y,s.r,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  });
+}
+
+// ========== PLATFORMS ==========
+let platforms=[];
+let heartPickups=[];
+let shadowCreatures=[];
+let cameraX=0;
+let targetCameraX=0;
+
+function buildLevel(){
+  const ground=vh()-80;
+  platforms=[
+    {x:0,y:ground,w:vw()*0.4,type:'ground'},
+    {x:vw()*0.5,y:ground-80,w:150,type:'float'},
+    {x:vw()*0.75,y:ground-160,w:120,type:'float'},
+    {x:vw(),y:ground-100,w:180,type:'float'},
+    {x:vw()*1.3,y:ground-200,w:140,type:'float'},
+    {x:vw()*1.6,y:ground-130,w:160,type:'float'},
+    {x:vw()*1.9,y:ground-220,w:130,type:'float'},
+    {x:vw()*2.2,y:ground-150,w:150,type:'float'},
+    {x:vw()*2.5,y:ground-250,w:160,type:'float'},
+    {x:vw()*2.8,y:ground-180,w:140,type:'float'},
+    {x:vw()*3.1,y:ground-260,w:200,type:'float'},
+    {x:vw()*3.5,y:ground-200,w:120,type:'float'},
+    {x:vw()*3.8,y:ground-280,w:160,type:'float'},
+    {x:vw()*4.1,y:ground,w:vw()*0.6,type:'ground'},
+  ];
+  heartPickups=[
+    {x:vw()*0.55,y:ground-150,collected:false,anim:0},
+    {x:vw()*0.8,y:ground-230,collected:false,anim:Math.PI/3},
+    {x:vw()*1.1,y:ground-170,collected:false,anim:Math.PI/2},
+    {x:vw()*1.35,y:ground-270,collected:false,anim:Math.PI},
+    {x:vw()*1.65,y:ground-200,collected:false,anim:0},
+    {x:vw()*1.95,y:ground-290,collected:false,anim:Math.PI/4},
+    {x:vw()*2.25,y:ground-220,collected:false,anim:Math.PI/2},
+    {x:vw()*2.55,y:ground-320,collected:false,anim:0},
+    {x:vw()*2.85,y:ground-250,collected:false,anim:Math.PI/3},
+    {x:vw()*3.15,y:ground-330,collected:false,anim:0},
+  ];
+  shadowCreatures=[
+    {x:vw()*1.2,y:ground-120,dir:1,speed:60,minX:vw()*1.0,maxX:vw()*1.5,anim:0},
+    {x:vw()*2.0,y:ground-250,dir:-1,speed:50,minX:vw()*1.8,maxX:vw()*2.1,anim:Math.PI},
+    {x:vw()*3.0,y:ground-290,dir:1,speed:70,minX:vw()*2.8,maxX:vw()*3.3,anim:0},
+  ];
+}
+buildLevel();
+
+// ========== PLAYER (OBADA as Ironman) ==========
+const player={
+  x:80,y:0,w:52,h:70,
+  vx:0,vy:0,
+  onGround:false,
+  dir:1,
+  jumpPressed:false,
+  animFrame:0,animTimer:0,
+  invincible:0,
+  auraGlow:0,
+  running:false,
+  health:3,
+  score:0,
+};
+
+// ========== YUSRA ==========
+const yusra={
+  x:0,y:0,w:48,h:68,
+  anim:0,reached:false,
+  glowPulse:0,
+};
+
+// ========== INPUT ==========
+const keys={};
+window.addEventListener('keydown',e=>{keys[e.code]=true;});
+window.addEventListener('keyup',e=>{keys[e.code]=false;});
+
+let touchLeft=false,touchRight=false,touchJump=false;
+const leftBtn=document.getElementById('left-btn');
+const rightBtn=document.getElementById('right-btn');
+const jumpBtn=document.getElementById('jump-btn');
+function touchStart(flag){return e=>{e.preventDefault();flag=true;return false;};}
+leftBtn.addEventListener('touchstart',e=>{e.preventDefault();touchLeft=true;},{passive:false});
+leftBtn.addEventListener('touchend',e=>{e.preventDefault();touchLeft=false;},{passive:false});
+rightBtn.addEventListener('touchstart',e=>{e.preventDefault();touchRight=true;},{passive:false});
+rightBtn.addEventListener('touchend',e=>{e.preventDefault();touchRight=false;},{passive:false});
+jumpBtn.addEventListener('touchstart',e=>{e.preventDefault();touchJump=true;},{passive:false});
+jumpBtn.addEventListener('touchend',e=>{e.preventDefault();touchJump=false;},{passive:false});
+
+// detect mobile
+const isMobile='ontouchstart' in window;
+if(isMobile){document.getElementById('mobile-controls').style.opacity='1';}
+
+// ========== MESSAGES ==========
+const storyMessages=[
+  {trigger:0.15,text:'"Your man is coming for you." 💫',shown:false},
+  {trigger:0.3,text:'"My babygirl is worth every battle." 💖',shown:false},
+  {trigger:0.45,text:'"I\'d choose you in every universe." 🌌',shown:false},
+  {trigger:0.6,text:'"You are my peace." ✨',shown:false},
+  {trigger:0.75,text:'"You are my forever home." 💫',shown:false},
+  {trigger:0.9,text:'"I love you till the end of time." 💖',shown:false},
+];
+
+let lastMsgProgress=-1;
+
+function showMessage(text,duration=3000){
+  const el=document.getElementById('message-overlay');
+  const t=document.getElementById('message-text');
+  t.textContent=text;
+  el.style.opacity='1';
+  clearTimeout(window._msgTimeout);
+  window._msgTimeout=setTimeout(()=>{el.style.opacity='0';},duration);
+}
+
+// ========== GAME STATE ==========
+let gameState='title';
+let endingTriggered=false;
+let endingTimer=0;
+let lastTime=0;
+let levelWidth=0;
+let reachedYusra=false;
+let _prevHealth=3;
+
+document.getElementById('start-btn').addEventListener('click',startGame);
+
+function startGame(){
+  document.getElementById('title-screen').style.display='none';
+  document.getElementById('hud').style.display='flex';
+  gameState='playing';
+  levelWidth=vw()*4.7;
+  buildLevel();
+  yusra.x=vw()*4.2;
+  yusra.y=vh()-80-yusra.h;
+  player.x=80;
+  player.y=vh()-80-player.h;
+  player.health=3;
+  player.score=0;
+  player.vx=0;player.vy=0;
+  cameraX=0;
+  reachedYusra=false;
+  endingTriggered=false;
+  _prevHealth=3;
+  storyMessages.forEach(m=>m.shown=false);
+  updateHUD();
+  requestAnimationFrame(window.gameLoop||gameLoop);
+}
+
+function updateHUD(){
+  let h='';
+  for(let i=0;i<player.health;i++)h+='💖';
+  for(let i=player.health;i<3;i++)h+='🖤';
+  document.getElementById('hearts-display').textContent=h;
+  document.getElementById('score-display').textContent='Hearts: '+player.score;
+}
+
+// ========== DRAW FUNCTIONS ==========
+
+function drawPlatform(p){
+  const sx=p.x-cameraX;
+  if(sx+p.w<0||sx>vw())return;
+  if(p.type==='ground'){
+    // Magical ground
+    let grd=ctx.createLinearGradient(sx,p.y,sx,p.y+80);
+    grd.addColorStop(0,'#2a0040');
+    grd.addColorStop(0.3,'#1a0030');
+    grd.addColorStop(1,'#0a0018');
+    ctx.fillStyle=grd;ctx.fillRect(sx,p.y,p.w,80);
+    // Glow edge
+    ctx.strokeStyle='rgba(200,100,255,0.4)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(sx,p.y);ctx.lineTo(sx+p.w,p.y);ctx.stroke();
+    // Stars on ground
+    for(let xi=0;xi<p.w;xi+=40){
+      const tx=sx+xi+20;if(tx<0||tx>vw())continue;
+      ctx.fillStyle='rgba(255,150,255,0.3)';ctx.beginPath();ctx.arc(tx,p.y-3,2,0,Math.PI*2);ctx.fill();
+    }
+  }else{
+    // Floating ruin platform
+    const t=Date.now()*0.001;
+    const floatY=p.y+Math.sin(t+p.x)*3;
+    // Main slab
+    let grd=ctx.createLinearGradient(sx,floatY,sx,floatY+20);
+    grd.addColorStop(0,'#3a0060');
+    grd.addColorStop(1,'#1a0030');
+    ctx.fillStyle=grd;
+    ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(sx,floatY,p.w,20,6):ctx.rect(sx,floatY,p.w,20);
+    ctx.fill();
+    // Glow rim
+    ctx.shadowBlur=12;ctx.shadowColor='#c850c0';
+    ctx.strokeStyle='rgba(200,80,200,0.6)';ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(sx,floatY,p.w,20,6):ctx.rect(sx,floatY,p.w,20);
+    ctx.stroke();
+    ctx.shadowBlur=0;
+    // Underside glow
+    let ug=ctx.createLinearGradient(sx,floatY+20,sx,floatY+35);
+    ug.addColorStop(0,'rgba(200,80,200,0.15)');ug.addColorStop(1,'transparent');
+    ctx.fillStyle=ug;ctx.fillRect(sx,floatY+20,p.w,15);
+    // Store actual y for collision
+    p._floatY=floatY;
+  }
+}
+
+function getPlatformTop(p){
+  return p.type==='float'?(p._floatY||p.y):p.y;
+}
+
+function drawIronmanObada(x,y,dir,running,auraGlow){
+  ctx.save();
+  ctx.translate(x+player.w/2,y+player.h/2);
+  if(dir<0)ctx.scale(-1,1);
+  const t=Date.now()*0.003;
+  // Body glow aura
+  if(auraGlow>0){
+    ctx.shadowBlur=30+Math.sin(t*3)*10;
+    ctx.shadowColor=`rgba(255,100,150,${auraGlow})`;
+  }
+  // Suit body
+  ctx.fillStyle='#c0202a';ctx.beginPath();ctx.ellipse(0,8,18,28,0,0,Math.PI*2);ctx.fill();
+  // Chest arc reactor
+  const arcG=ctx.createRadialGradient(0,5,0,0,5,8);
+  arcG.addColorStop(0,'#80ffff');arcG.addColorStop(0.5,'#00aaff');arcG.addColorStop(1,'rgba(0,80,200,0.3)');
+  ctx.fillStyle=arcG;ctx.shadowBlur=15;ctx.shadowColor='#00aaff';
+  ctx.beginPath();ctx.arc(0,5,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  // Helmet
+  ctx.fillStyle='#cc1520';
+  ctx.beginPath();ctx.ellipse(0,-15,15,18,0,0,Math.PI*2);ctx.fill();
+  // Faceplate
+  ctx.fillStyle='#aa1018';ctx.beginPath();ctx.ellipse(0,-12,13,14,0,Math.PI*0.05,Math.PI*0.95);ctx.fill();
+  // Eyes
+  const eyeG1=ctx.createRadialGradient(-6,-13,0,-6,-13,5);
+  eyeG1.addColorStop(0,'#ffff00');eyeG1.addColorStop(1,'rgba(255,200,0,0)');
+  ctx.fillStyle=eyeG1;ctx.shadowBlur=10;ctx.shadowColor='#ffff00';
+  ctx.beginPath();ctx.ellipse(-6,-13,4,2.5,Math.PI*0.1,0,Math.PI*2);ctx.fill();
+  const eyeG2=ctx.createRadialGradient(6,-13,0,6,-13,5);
+  eyeG2.addColorStop(0,'#ffff00');eyeG2.addColorStop(1,'rgba(255,200,0,0)');
+  ctx.fillStyle=eyeG2;ctx.beginPath();ctx.ellipse(6,-13,4,2.5,-Math.PI*0.1,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  // Arms
+  const armSwing=running?Math.sin(t*8)*20:0;
+  ctx.fillStyle='#cc1520';
+  ctx.save();ctx.translate(-18,2);ctx.rotate((armSwing+10)*Math.PI/180);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-5,-5,10,26,5):ctx.rect(-5,-5,10,26);ctx.fill();
+  ctx.restore();
+  ctx.save();ctx.translate(18,2);ctx.rotate((-armSwing+10)*Math.PI/180);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-5,-5,10,26,5):ctx.rect(-5,-5,10,26);ctx.fill();
+  ctx.restore();
+  // Legs
+  const legSwing=running?Math.sin(t*8)*15:0;
+  ctx.fillStyle='#aa1018';
+  ctx.save();ctx.translate(-8,24);ctx.rotate(legSwing*Math.PI/180);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-5,0,10,22,5):ctx.rect(-5,0,10,22);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(8,24);ctx.rotate(-legSwing*Math.PI/180);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-5,0,10,22,5):ctx.rect(-5,0,10,22);ctx.fill();ctx.restore();
+  // Repulsor glow when boosting
+  ctx.fillStyle='rgba(0,200,255,0.5)';ctx.shadowBlur=20;ctx.shadowColor='#00ffff';
+  ctx.beginPath();ctx.arc(-18,20,5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(18,20,5,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  // Black curly hair (peek at top)
+  ctx.fillStyle='#1a0a00';
+  ctx.beginPath();ctx.arc(-4,-27,5,Math.PI,0);ctx.fill();
+  ctx.beginPath();ctx.arc(4,-27,5,Math.PI,0);ctx.fill();
+  ctx.beginPath();ctx.arc(0,-29,4,Math.PI,0);ctx.fill();
+  ctx.restore();
+  // Jetpack particles when in air
+  if(!player.onGround){
+    spawnParticles(x+player.w/2,y+player.h,2,{color:'#00aaff',size:3,spread:4,upward:-1,decay:0.05,glow:true});
+  }
+}
+
+function drawYusra(x,y){
+  ctx.save();
+  ctx.translate(x+yusra.w/2,y+yusra.h/2);
+  const t=Date.now()*0.002;
+  yusra.glowPulse=0.5+0.5*Math.sin(t*2);
+  // Magical aura
+  const auraG=ctx.createRadialGradient(0,0,10,0,0,50);
+  auraG.addColorStop(0,`rgba(255,200,230,${0.1+yusra.glowPulse*0.1})`);
+  auraG.addColorStop(1,'transparent');
+  ctx.fillStyle=auraG;ctx.beginPath();ctx.arc(0,0,50,0,Math.PI*2);ctx.fill();
+  // Dress
+  const dressG=ctx.createLinearGradient(-20,0,-20,30);
+  dressG.addColorStop(0,'#f0c8dc');dressG.addColorStop(1,'#d4a0c0');
+  ctx.fillStyle=dressG;
+  ctx.beginPath();ctx.moveTo(-18,0);ctx.lineTo(-28,32);ctx.lineTo(28,32);ctx.lineTo(18,0);ctx.closePath();ctx.fill();
+  // Body
+  ctx.fillStyle='#f5d0b5';ctx.beginPath();ctx.ellipse(0,-2,14,20,0,0,Math.PI*2);ctx.fill();
+  // Dress bodice sparkle
+  ctx.strokeStyle='rgba(255,200,230,0.6)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.ellipse(0,-2,14,20,0,0,Math.PI*2);ctx.stroke();
+  // Head
+  ctx.fillStyle='#f5d5b0';ctx.beginPath();ctx.ellipse(0,-26,14,17,0,0,Math.PI*2);ctx.fill();
+  // Light brown hair
+  ctx.fillStyle='#8B6340';
+  ctx.beginPath();ctx.ellipse(0,-32,14,12,0,Math.PI,0);ctx.fill();
+  // Hair falls
+  ctx.beginPath();ctx.ellipse(-14,-26,5,15,Math.PI*0.1,0,Math.PI);ctx.fill();
+  ctx.beginPath();ctx.ellipse(14,-26,5,15,-Math.PI*0.1,0,Math.PI);ctx.fill();
+  // Big beautiful eyes
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-5,-26,5,4,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(5,-26,5,4,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#3a2010';ctx.beginPath();ctx.arc(-5,-26,3,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(5,-26,3,0,Math.PI*2);ctx.fill();
+  // Eye highlight
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-4,-27,1,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(6,-27,1,0,Math.PI*2);ctx.fill();
+  // Eyelashes
+  ctx.strokeStyle='#1a0a00';ctx.lineWidth=1.5;
+  for(let i=-3;i<=3;i+=2){ctx.beginPath();ctx.moveTo(-5+i,-22);ctx.lineTo(-5+i,-20);ctx.stroke();}
+  for(let i=-3;i<=3;i+=2){ctx.beginPath();ctx.moveTo(5+i,-22);ctx.lineTo(5+i,-20);ctx.stroke();}
+  // Lips
+  ctx.fillStyle='#e06080';ctx.beginPath();ctx.ellipse(0,-19,5,2.5,0,0,Math.PI);ctx.fill();
+  // Sparkles around her
+  for(let i=0;i<5;i++){
+    const sa=t+i*Math.PI*0.4;
+    const sr=35+Math.sin(t+i)*5;
+    const sx2=Math.cos(sa)*sr,sy2=Math.sin(sa)*sr;
+    ctx.save();ctx.globalAlpha=0.5+0.5*Math.sin(t*2+i);
+    ctx.fillStyle='#ffcce0';ctx.shadowBlur=6;ctx.shadowColor='#ff6b9d';
+    drawStar(sx2,sy2,4,4,2);ctx.fill();
+    ctx.restore();
+  }
+  // Arms
+  ctx.fillStyle='#f5d0b5';
+  ctx.save();ctx.translate(-14,0);ctx.rotate(Math.sin(t)*0.2-0.3);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-4,-4,8,22,4):ctx.rect(-4,-4,8,22);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(14,0);ctx.rotate(-Math.sin(t)*0.2+0.3);
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(-4,-4,8,22,4):ctx.rect(-4,-4,8,22);ctx.fill();ctx.restore();
+  ctx.restore();
+  // Continuous sparkle emit
+  if(Math.random()<0.15){
+    spawnParticles(x+yusra.w/2+Math.random()*60-30,y+Math.random()*yusra.h,1,{color:'#ffcce0',size:3+Math.random()*3,type:'star',spread:2,decay:0.015,upward:0.5,glow:true});
+  }
+}
+
+function drawHeart(x,y,anim){
+  const t=Date.now()*0.002+anim;
+  const bounce=Math.sin(t)*6;
+  const sx=x-cameraX;
+  if(sx<-30||sx>vw()+30)return;
+  ctx.save();
+  ctx.translate(sx,y+bounce);
+  const pulse=0.9+0.1*Math.sin(t*3);
+  ctx.scale(pulse,pulse);
+  ctx.shadowBlur=15;ctx.shadowColor='#ff6b9d';
+  ctx.fillStyle='#ff6b9d';
+  ctx.beginPath();
+  ctx.moveTo(0,-10);ctx.bezierCurveTo(15,-25,30,-10,0,15);ctx.bezierCurveTo(-30,-10,-15,-25,0,-10);
+  ctx.fill();
+  // Shine
+  ctx.fillStyle='rgba(255,255,255,0.4)';ctx.beginPath();ctx.ellipse(-5,-8,5,4,Math.PI*0.2,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+function drawShadowCreature(c){
+  const sx=c.x-cameraX;
+  if(sx<-80||sx>vw()+80)return;
+  const t=Date.now()*0.003+c.anim;
+  ctx.save();
+  ctx.translate(sx,c.y);
+  // Shadow wisp
+  ctx.globalAlpha=0.8;
+  const sg=ctx.createRadialGradient(0,-15,0,0,-15,30);
+  sg.addColorStop(0,'rgba(50,0,80,0.9)');sg.addColorStop(1,'transparent');
+  ctx.fillStyle=sg;ctx.beginPath();ctx.ellipse(0,-15,25,30,0,0,Math.PI*2);ctx.fill();
+  // Glowing red eyes
+  ctx.shadowBlur=10;ctx.shadowColor='#ff0040';
+  ctx.fillStyle='#ff0040';
+  ctx.beginPath();ctx.arc(-8,-20,4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(8,-20,4,0,Math.PI*2);ctx.fill();
+  // Tendrils
+  for(let i=0;i<4;i++){
+    const tx=Math.sin(t+i*Math.PI/2)*15;
+    ctx.strokeStyle='rgba(100,0,150,0.5)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(tx,0);ctx.quadraticCurveTo(tx+10,10+i*5,tx,20+i*8);ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawHug(){
+  const cx=yusra.x-cameraX+yusra.w/2;
+  const cy=yusra.y+yusra.h/2;
+  ctx.save();ctx.translate(cx,cy);
+  const t=Date.now()*0.001;
+  // Huge love aura
+  for(let r=0;r<4;r++){
+    const rr=60+r*30+Math.sin(t*2)*10;
+    const rg=ctx.createRadialGradient(0,0,rr*0.3,0,0,rr);
+    rg.addColorStop(0,`rgba(255,180,220,${0.08-r*0.015})`);
+    rg.addColorStop(1,'transparent');
+    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,rr,0,Math.PI*2);ctx.fill();
+  }
+  // Yusra
+  ctx.translate(-20,0);drawYusra(-yusra.w/2,-yusra.h/2);
+  ctx.translate(20,0);
+  // Obada hugging (mirrored toward her)
+  ctx.save();ctx.scale(-1,1);ctx.translate(-yusra.w/2-player.w/2+15,0);
+  drawIronmanObada(-player.w/2,-player.h/2,1,false,0.8);
+  ctx.restore();
+  ctx.restore();
+  // Explosion of hearts and stars
+  if(Math.random()<0.3){
+    const angle=Math.random()*Math.PI*2;
+    const dist=20+Math.random()*40;
+    spawnParticles(cx+Math.cos(angle)*dist,cy+Math.sin(angle)*dist,3,{color:Math.random()<0.5?'#ff6b9d':'#ffcce0',type:Math.random()<0.5?'heart':'star',spread:6,upward:1.5,decay:0.008,size:6+Math.random()*6,glow:true});
+  }
+}
+
+// ========== PHYSICS & GAME LOGIC ==========
+function update(dt){
+  if(gameState!=='playing')return;
+  const W2=vw(),H2=vh();
+  const speed=280;
+  const jumpForce=-680;
+  const gravity=1400;
+  let moveX=0;
+  if(keys['ArrowLeft']||keys['KeyA']||touchLeft){moveX=-1;player.dir=-1;}
+  if(keys['ArrowRight']||keys['KeyD']||touchRight){moveX=1;player.dir=1;}
+  const wasOnGround=player.onGround;
+  if((keys['ArrowUp']||keys['KeyW']||keys['Space']||touchJump)&&!player.jumpPressed&&player.onGround){
+    player.vy=jumpForce;player.jumpPressed=true;
+    spawnParticles(player.x+player.w/2,player.y+player.h,8,{color:'#c850c0',type:'circle',spread:6,decay:0.04,size:4,glow:true});
+  }
+  if(!(keys['ArrowUp']||keys['KeyW']||keys['Space']||touchJump))player.jumpPressed=false;
+  player.vx=moveX*speed;
+  player.vy+=gravity*dt;
+  player.vy=Math.min(player.vy,1000);
+  player.x+=player.vx*dt;
+  player.y+=player.vy*dt;
+  player.running=Math.abs(player.vx)>10;
+  player.onGround=false;
+  // Platform collision
+  platforms.forEach(p=>{
+    const pt=getPlatformTop(p);
+    const sx=p.x;
+    if(player.x+player.w>sx&&player.x<sx+p.w&&player.vy>=0&&player.y+player.h>pt&&player.y+player.h<pt+30){
+      player.y=pt-player.h;player.vy=0;player.onGround=true;
+    }
+  });
+  // Clamp left
+  if(player.x<0){player.x=0;}
+  // Fell off?
+  if(player.y>H2+100){player.y=H2+100;player.health--;player.x=Math.max(0,cameraX+W2*0.1);player.vy=0;updateHUD();if(player.health<=0)gameOver();}
+  // Aura glow near Yusra
+  const distToYusra=Math.abs(player.x-yusra.x);
+  player.auraGlow=Math.max(0,1-distToYusra/(W2*0.8));
+  // Camera
+  targetCameraX=player.x-W2*0.3;
+  targetCameraX=Math.max(0,Math.min(targetCameraX,levelWidth-W2));
+  cameraX+=(targetCameraX-cameraX)*0.08;
+  // Heart pickups
+  heartPickups.forEach(h=>{
+    if(h.collected)return;
+    const hsx=h.x;
+    if(Math.abs(player.x+player.w/2-hsx)<30&&Math.abs(player.y+player.h/2-(h.y))<30){
+      h.collected=true;player.score++;updateHUD();
+      spawnParticles(hsx-cameraX,h.y,15,{color:'#ff6b9d',type:'heart',spread:8,upward:2,decay:0.015,size:8,glow:true});
+      spawnParticles(hsx-cameraX,h.y,10,{color:'#ffcce0',type:'star',spread:10,upward:1.5,decay:0.02,size:5,glow:true});
+    }
+    h.anim+=dt;
+  });
+  // Shadow creatures
+  shadowCreatures.forEach(s=>{
+    s.x+=s.dir*s.speed*dt;s.anim+=dt;
+    if(s.x>s.maxX)s.dir=-1;if(s.x<s.minX)s.dir=1;
+    if(player.invincible<=0){
+      if(Math.abs(player.x+player.w/2-s.x)<35&&Math.abs(player.y+player.h/2-s.y)<35){
+        player.health--;player.invincible=2;player.vy=-400;updateHUD();
+        if(player.health<=0)gameOver();
+      }
+    }
+    if(player.invincible>0)player.invincible-=dt;
+  });
+  // Story messages
+  const progress=player.x/levelWidth;
+  storyMessages.forEach(m=>{
+    if(!m.shown&&progress>=m.trigger){m.shown=true;showMessage(m.text);}
+  });
+  // Reach Yusra
+  if(!reachedYusra&&Math.abs(player.x-yusra.x)<80){
+    reachedYusra=true;triggerEnding();
+  }
+  // Ambient particles
+  if(Math.random()<0.05){
+    spawnParticles(Math.random()*W2,Math.random()*H2*0.6,1,{color:`hsl(${280+Math.random()*80},80%,70%)`,type:'circle',size:2,spread:0.5,upward:0.3,decay:0.005,gravity:-0.01});
+  }
+  // Update particles
+  particles=particles.filter(p2=>p2.update());
+}
+
+function gameOver(){
+  gameState='gameover';
+  sfxHurt&&sfxHurt();
+  showMessage('💔 The darkness is too strong... Try again for Yusra!',3000);
+  setTimeout(()=>{
+    document.getElementById('title-screen').style.display='flex';
+    document.getElementById('hud').style.display='none';
+    gameState='title';
+    particles=[];
+  },3000);
+}
+
+// triggerEnding is defined below in the audio section
+
+// ========== RENDER ==========
+function render(){
+  const W2=vw(),H2=vh();
+  ctx.clearRect(0,0,W2,H2);
+  drawBackground(cameraX);
+  if(gameState==='playing'||gameState==='ending'){
+    // Draw platforms
+    platforms.forEach(p=>drawPlatform(p));
+    // Draw hearts
+    heartPickups.forEach(h=>{if(!h.collected)drawHeart(h.x,h.y,h.anim);});
+    // Draw shadow creatures
+    shadowCreatures.forEach(s=>drawShadowCreature(s));
+    // Draw Yusra or hug
+    if(gameState==='ending'){
+      drawHug();
+    }else{
+      drawYusra(yusra.x-cameraX,yusra.y);
+      // Draw player (invincible flicker)
+      if(player.invincible<=0||Math.floor(Date.now()/100)%2===0){
+        drawIronmanObada(player.x-cameraX,player.y,player.dir,player.running,player.auraGlow);
+      }
+    }
+    // Particles
+    particles.forEach(p=>p.draw());
+  }
+}
+
+// ========== MAIN LOOP ==========
+function gameLoop(ts){
+  const dt=Math.min((ts-lastTime)/1000,0.05);
+  lastTime=ts;
+  if(gameState==='playing'){
+    update(dt);
+  }
+  render();
+  requestAnimationFrame(gameLoop);
+}
+
+
+// ========== AUDIO ENGINE (oneheart-style) ==========
+let audioCtx=null;
+let musicNodes=[];
+let musicStarted=false;
+
+function initAudio(){
+  if(audioCtx)return;
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+}
+
+// Master gain
+function getMaster(){
+  if(!audioCtx._master){
+    const m=audioCtx.createGain();m.gain.value=0.55;m.connect(audioCtx.destination);
+    audioCtx._master=m;
+  }return audioCtx._master;
+}
+
+// Reverb convolver
+function makeReverb(duration=3,decay=2){
+  const sr=audioCtx.sampleRate,len=sr*duration;
+  const buf=audioCtx.createBuffer(2,len,sr);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
+  const conv=audioCtx.createConvolver();conv.buffer=buf;return conv;
+}
+
+// Soft low-pass filter
+function makeLPF(freq=3000){
+  const f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;f.Q.value=0.8;return f;
+}
+
+// Play a soft pad note
+function playPadNote(freq,startTime,duration,gainVal=0.12,wave='sine'){
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  const lpf=makeLPF(1200);
+  osc.type=wave;osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0,startTime);
+  gain.gain.linearRampToValueAtTime(gainVal,startTime+duration*0.3);
+  gain.gain.linearRampToValueAtTime(gainVal*0.7,startTime+duration*0.7);
+  gain.gain.linearRampToValueAtTime(0,startTime+duration);
+  osc.connect(lpf);lpf.connect(gain);gain.connect(getMaster());
+  osc.start(startTime);osc.stop(startTime+duration);
+}
+
+// Play a dreamy pluck/bell
+function playBell(freq,startTime,duration=2.5,gainVal=0.08){
+  const osc=audioCtx.createOscillator();
+  const osc2=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  const rev=makeReverb(2,2.5);
+  osc.type='sine';osc.frequency.value=freq;
+  osc2.type='sine';osc2.frequency.value=freq*2.005;
+  gain.gain.setValueAtTime(gainVal,startTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,startTime+duration);
+  osc.connect(gain);osc2.connect(gain);
+  gain.connect(rev);rev.connect(getMaster());
+  gain.connect(getMaster());
+  osc.start(startTime);osc.stop(startTime+duration);
+  osc2.start(startTime);osc2.stop(startTime+duration);
+}
+
+// Soft bass drone
+function playBass(freq,startTime,duration,gainVal=0.1){
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  const lpf=makeLPF(300);
+  osc.type='triangle';osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0,startTime);
+  gain.gain.linearRampToValueAtTime(gainVal,startTime+0.8);
+  gain.gain.linearRampToValueAtTime(gainVal,startTime+duration-0.5);
+  gain.gain.linearRampToValueAtTime(0,startTime+duration);
+  osc.connect(lpf);lpf.connect(gain);gain.connect(getMaster());
+  osc.start(startTime);osc.stop(startTime+duration);
+}
+
+// oneheart-style dreamy chord progression: Am - F - C - G
+// Notes in Hz
+const NOTES={
+  C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,B3:246.94,
+  C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,
+  C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,
+};
+
+// Chord definitions [root, third, fifth, octave]
+const CHORDS=[
+  [NOTES.A3,NOTES.C4,NOTES.E4,NOTES.A4],  // Am
+  [NOTES.F3,NOTES.A3,NOTES.C4,NOTES.F4],  // F
+  [NOTES.C3,NOTES.E3,NOTES.G3,NOTES.C4],  // C
+  [NOTES.G3,NOTES.B3,NOTES.D4,NOTES.G4],  // G
+];
+
+// Melody line (dreamy, high) over the progression
+const MELODY=[
+  NOTES.A5,NOTES.G5,NOTES.E5,NOTES.A5,
+  NOTES.F5,NOTES.E5,NOTES.C5,NOTES.F5,
+  NOTES.E5,NOTES.G5,NOTES.C5,NOTES.E5,
+  NOTES.D5,NOTES.B4,NOTES.G4,NOTES.D5,
+];
+
+function scheduleMusicBar(startTime,barDur=4.5){
+  const beatDur=barDur/4;
+  CHORDS.forEach((chord,ci)=>{
+    const cStart=startTime+ci*barDur;
+    // Bass
+    playBass(chord[0]/2,cStart,barDur,0.09);
+    // Pad chords — staggered attack for shimmer
+    chord.forEach((freq,fi)=>{
+      playPadNote(freq,cStart+fi*0.04,barDur-0.1,0.06+(fi===3?0.01:0),'sine');
+    });
+    // Bell melody every 2 beats
+    for(let b=0;b<4;b++){
+      const mFreq=MELODY[ci*4+b];
+      if(Math.random()<0.75)playBell(mFreq,cStart+b*beatDur,beatDur*1.8,0.05);
+    }
+  });
+}
+
+let musicLoopTimer=null;
+function startMusic(){
+  if(!audioCtx||musicStarted)return;
+  musicStarted=true;
+  const barDur=4.5;
+  const totalDur=barDur*4;
+  let nextStart=audioCtx.currentTime+0.1;
+  function scheduleLoop(){
+    scheduleMusicBar(nextStart,barDur);
+    nextStart+=totalDur;
+    musicLoopTimer=setTimeout(scheduleLoop,totalDur*1000-500);
+  }
+  scheduleLoop();
+}
+
+// ========== SOUND EFFECTS ==========
+function sfxJump(){
+  if(!audioCtx)return;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';
+  o.frequency.setValueAtTime(320,audioCtx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(640,audioCtx.currentTime+0.12);
+  g.gain.setValueAtTime(0.18,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.25);
+  o.connect(g);g.connect(getMaster());o.start();o.stop(audioCtx.currentTime+0.25);
+  // sparkle layer
+  const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();
+  o2.type='sine';o2.frequency.value=1200;
+  g2.gain.setValueAtTime(0.04,audioCtx.currentTime);
+  g2.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.3);
+  o2.connect(g2);g2.connect(getMaster());o2.start();o2.stop(audioCtx.currentTime+0.3);
+}
+
+function sfxHeart(){
+  if(!audioCtx)return;
+  // Soft ding
+  [660,880,1320].forEach((freq,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    const t=audioCtx.currentTime+i*0.06;
+    g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.6);
+    o.connect(g);g.connect(getMaster());o.start(t);o.stop(t+0.6);
+  });
+}
+
+function sfxHurt(){
+  if(!audioCtx)return;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sawtooth';o.frequency.value=180;
+  g.gain.setValueAtTime(0.15,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.4);
+  const lpf=makeLPF(600);
+  o.connect(lpf);lpf.connect(g);g.connect(getMaster());
+  o.start();o.stop(audioCtx.currentTime+0.4);
+}
+
+function sfxMeetYusra(){
+  if(!audioCtx)return;
+  // Emotional swell chord + high bells
+  const chime=[523,659,784,1047,1319];
+  chime.forEach((freq,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    const t=audioCtx.currentTime+i*0.18;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(0.14,t+0.3);
+    g.gain.exponentialRampToValueAtTime(0.001,t+3.5);
+    const rev=makeReverb(2.5,3);
+    o.connect(g);g.connect(rev);rev.connect(getMaster());g.connect(getMaster());
+    o.start(t);o.stop(t+4);
+  });
+}
+
+function sfxSparkle(){
+  if(!audioCtx)return;
+  const freqs=[880,1100,1320,1760];
+  const f=freqs[Math.floor(Math.random()*freqs.length)];
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.04,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.2);
+  o.connect(g);g.connect(getMaster());o.start();o.stop(audioCtx.currentTime+0.2);
+}
+
+// Patch existing functions to add sounds
+const _origStartGame=startGame;
+
+// Override startGame to init audio
+document.getElementById('start-btn').removeEventListener('click',startGame);
+document.getElementById('start-btn').addEventListener('click',()=>{
+  initAudio();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  startMusic();
+  startGame();
+});
+
+// Hook jump sound
+const _origUpdate=update;
+let _wasOnGround=true;
+// We'll patch sounds into the update loop via a wrapper
+const _baseUpdate=update;
+window._soundPatchedUpdate=function(dt){
+  const wasGround=player.onGround;
+  _baseUpdate(dt);
+  // Jump sound
+  if(!wasGround&&player.onGround===false&&player.vy<-200&&!player._jumpSounded){
+    sfxJump();player._jumpSounded=true;
+  }
+  if(player.onGround)player._jumpSounded=false;
+};
+
+// Patch heart collection sound via heartPickups loop inside update
+const _origHeartCheck=heartPickups;
+// We'll intercept via a flag on each heart
+const _origBuildLevel=buildLevel;
+
+// Wrap heartPickup collection to add sound
+const _patchHearts=()=>{
+  heartPickups.forEach(h=>{
+    if(h.collected&&!h._soundPlayed){h._soundPlayed=true;sfxSparkle();setTimeout(sfxHeart,80);}
+  });
+};
+
+// Wrap hurt to add sound
+const _patchHurt=()=>{
+  if(player.health<_prevHealth){sfxHurt();_prevHealth=player.health;}
+  if(player.health>_prevHealth)_prevHealth=player.health;
+};
+
+// Patch update inside gameLoop
+const _origGameLoop=gameLoop;
+window.gameLoop=function(ts){
+  const dt=Math.min((ts-lastTime)/1000,0.05);
+  lastTime=ts;
+  if(gameState==='playing'){
+    update(dt);
+    _patchHearts();
+    _patchHurt();
+  }
+  render();
+  requestAnimationFrame(window.gameLoop);
+};
+
+// ========== ENHANCED TRIGGER ENDING ==========
+function triggerEnding(){
+  gameState='ending';
+  sfxMeetYusra();
+  document.getElementById('hud').style.display='none';
+  document.getElementById('message-overlay').style.opacity='0';
+  // Big burst
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      spawnParticles(yusra.x-cameraX+yusra.w/2,yusra.y+yusra.h/2,30,{color:i%2===0?'#ff6b9d':'#ffcce0',type:i%3===0?'heart':'star',spread:20,upward:3,decay:0.008,size:8+Math.random()*6,glow:true});
+      sfxSparkle();
+    },i*400);
+  }
+  setTimeout(()=>{
+    const es=document.getElementById('ending-screen');
+    es.style.opacity='1';es.style.pointerEvents='all';
+    const et=document.getElementById('ending-title');
+    et.style.opacity='1';et.style.animation='fadeInUp 2s ease forwards';
+    setTimeout(()=>{
+      const esub=document.getElementById('ending-sub');
+      esub.style.opacity='1';esub.style.animation='fadeInUp 2s ease forwards';
+    },1800);
+    // Final messages appear one by one
+    setTimeout(()=>{
+      const fm=document.getElementById('final-messages');
+      fm.style.opacity='1';fm.style.transition='opacity 1.5s';
+      ['fl1','fl2','fl3','fl4'].forEach((id,i)=>{
+        setTimeout(()=>{
+          const el=document.getElementById(id);
+          el.style.transition='opacity 2s ease, transform 2s ease';
+          el.style.transform='translateY(20px)';
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            el.style.opacity='1';el.style.transform='translateY(0)';
+          }));
+          sfxSparkle();
+          if(i===3)setTimeout(sfxMeetYusra,300);
+        },i*2200);
+      });
+    },3500);
+    // Continuous ending particles
+    setInterval(()=>{
+      if(gameState!=='ending')return;
+      spawnParticles(Math.random()*vw(),Math.random()*vh(),3,{color:Math.random()<0.5?'#ff6b9d':'#ffcce0',type:Math.random()<0.3?'heart':'star',spread:5,upward:1,decay:0.006,size:5+Math.random()*5,glow:true});
+    },100);
+  },2500);
+}
+
+function spawnTitleHeart(){
+  const bg=document.getElementById('hearts-bg');
+  const h=document.createElement('div');
+  h.className='floating-heart';
+  h.textContent=Math.random()<0.5?'💖':'✨';
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(12+Math.random()*20)+'px';
+  h.style.animationDuration=(6+Math.random()*8)+'s';
+  h.style.animationDelay=Math.random()*4+'s';
+  bg.appendChild(h);
+  setTimeout(()=>h.remove(),15000);
+}
+setInterval(spawnTitleHeart,400);
+
+// Start render loop for background even on title
+requestAnimationFrame(function bgLoop(ts){
+  if(gameState==='title'){
+    const W2=vw(),H2=vh();
+    ctx.clearRect(0,0,W2,H2);
+    drawBackground(0);
+    particles=particles.filter(p=>p.update());
+    particles.forEach(p=>p.draw());
+    requestAnimationFrame(bgLoop);
+  }
+});
+</script>
+</body>
+</html>
